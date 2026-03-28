@@ -2,10 +2,10 @@
 
 import { motion } from "framer-motion";
 import Link from "next/link";
-import { HeartFlameLogo } from "@/components/Logo";
+import { BrandLogo } from "@/components/Logo";
 import SectionHeader from "@/components/SectionHeader";
 import ProductCard from "@/components/ProductCard";
-import { products } from "@/lib/products";
+import { products, scents } from "@/lib/products";
 
 /* ─── Animation helpers ─── */
 const fadeUp = {
@@ -20,12 +20,12 @@ const fadeUp = {
 /* ─── Floating decorative shapes for hero ─── */
 function FloatingShapes() {
   const shapes = [
-    { color: "bg-blush-pink", size: "w-64 h-64", top: "10%", left: "5%", delay: 0 },
-    { color: "bg-lavender", size: "w-48 h-48", top: "60%", right: "8%", delay: 1 },
-    { color: "bg-butter", size: "w-32 h-32", top: "20%", right: "15%", delay: 2 },
-    { color: "bg-mint", size: "w-40 h-40", bottom: "15%", left: "12%", delay: 1.5 },
-    { color: "bg-soft-peach", size: "w-24 h-24", top: "40%", left: "30%", delay: 0.8 },
-    { color: "bg-rose-petal", size: "w-20 h-20", top: "15%", right: "35%", delay: 2.5 },
+    { color: "bg-soft-gold", size: "w-64 h-64", top: "10%", left: "5%", delay: 0 },
+    { color: "bg-pale-gold", size: "w-48 h-48", top: "60%", right: "8%", delay: 1 },
+    { color: "bg-soft-peach", size: "w-32 h-32", top: "20%", right: "15%", delay: 2 },
+    { color: "bg-blush-pink", size: "w-40 h-40", bottom: "15%", left: "12%", delay: 1.5 },
+    { color: "bg-warm-beige", size: "w-24 h-24", top: "40%", left: "30%", delay: 0.8 },
+    { color: "bg-amber-gold", size: "w-20 h-20", top: "15%", right: "35%", delay: 2.5 },
   ];
 
   return (
@@ -44,20 +44,20 @@ function FloatingShapes() {
           }}
         />
       ))}
-      {/* Floating hearts */}
-      {[...Array(6)].map((_, i) => (
+      {/* Floating flame/candle motifs */}
+      {[...Array(5)].map((_, i) => (
         <div
-          key={`heart-${i}`}
-          className="absolute text-deep-rose opacity-[0.06]"
+          key={`flame-${i}`}
+          className="absolute text-amber-gold opacity-[0.06]"
           style={{
             top: `${15 + i * 15}%`,
-            left: `${10 + i * 16}%`,
+            left: `${10 + i * 18}%`,
             fontSize: `${14 + i * 4}px`,
             animation: `float-slow ${7 + i * 1.5}s ease-in-out infinite`,
             animationDelay: `${i * 0.7}s`,
           }}
         >
-          ♥
+          ✦
         </div>
       ))}
     </div>
@@ -67,11 +67,11 @@ function FloatingShapes() {
 /* ─── Hero Section ─── */
 function Hero() {
   return (
-    <section className="relative flex min-h-screen items-center justify-center overflow-hidden bg-gradient-to-br from-cream via-soft-peach/30 to-blush-pink/20">
+    <section className="relative flex min-h-screen items-center justify-center overflow-hidden bg-gradient-to-br from-cream via-pale-gold/30 to-soft-peach/20">
       <FloatingShapes />
       <div className="relative z-10 px-4 text-center sm:px-6">
         <motion.div custom={0} variants={fadeUp} initial="hidden" animate="visible">
-          <HeartFlameLogo size="small" className="mx-auto mb-6" />
+          <BrandLogo size="small" className="mx-auto mb-6" />
         </motion.div>
         <motion.h1
           custom={1}
@@ -80,14 +80,14 @@ function Hero() {
           animate="visible"
           className="font-serif text-4xl text-charcoal sm:text-5xl md:text-6xl lg:text-7xl"
         >
-          Little Joys, Handcrafted
+          Luxury in <span className="italic text-amber-gold">Every Flame</span>
         </motion.h1>
         <motion.p
           custom={2}
           variants={fadeUp}
           initial="hidden"
           animate="visible"
-          className="mx-auto mt-4 max-w-lg text-lg text-warm-gray"
+          className="mx-auto mt-4 max-w-lg text-lg font-light text-warm-gray"
         >
           Scent Your Space, Style Your Moments
         </motion.p>
@@ -100,13 +100,13 @@ function Hero() {
         >
           <Link
             href="/shop"
-            className="min-h-[44px] min-w-[44px] rounded-full bg-deep-rose px-8 py-3 font-medium text-white transition-all hover:bg-rose-petal hover:shadow-lg hover:shadow-deep-rose/25 inline-flex items-center justify-center"
+            className="min-h-[44px] min-w-[44px] rounded-full bg-amber-gold px-8 py-3 font-medium text-white transition-all hover:bg-charcoal hover:shadow-lg hover:shadow-amber-gold/25 inline-flex items-center justify-center"
           >
             Shop Collection
           </Link>
           <Link
             href="/about"
-            className="min-h-[44px] min-w-[44px] rounded-full border-2 border-deep-rose px-8 py-3 font-medium text-deep-rose transition-all hover:bg-deep-rose hover:text-white inline-flex items-center justify-center"
+            className="min-h-[44px] min-w-[44px] rounded-full border-2 border-charcoal px-8 py-3 font-medium text-charcoal transition-all hover:bg-charcoal hover:text-white inline-flex items-center justify-center"
           >
             Our Story
           </Link>
@@ -118,10 +118,10 @@ function Hero() {
           animate="visible"
           className="mt-10 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm text-warm-gray"
         >
-          {["100% Soy Wax", "Handcrafted", "Eco-Friendly", "Scented"].map(
+          {["100% Soy Wax", "Handcrafted", "Eco-Friendly", "Premium Scented"].map(
             (badge, i) => (
               <span key={i} className="flex items-center gap-1.5">
-                <span className="text-xs text-deep-rose">♥</span>
+                <span className="text-xs text-amber-gold">✦</span>
                 {badge}
               </span>
             )
@@ -137,17 +137,17 @@ function Marquee() {
   const items = [
     "Handcrafted",
     "Soy Wax",
-    "Scented",
+    "Premium Scented",
     "Eco-Friendly",
-    "Made with Love",
-    "Premium",
+    "Luxury",
     "Elegant",
-    "Decorative",
+    "Gift-Ready",
+    "Natural",
   ];
   const repeated = [...items, ...items];
 
   return (
-    <div className="overflow-hidden border-y border-blush-pink/30 bg-white/50 py-3 sm:py-4">
+    <div className="overflow-hidden border-y border-pale-gold/40 bg-cream/80 py-3 sm:py-4">
       <div
         className="flex whitespace-nowrap"
         style={{ animation: "marquee 30s linear infinite" }}
@@ -157,7 +157,7 @@ function Marquee() {
             key={i}
             className="mx-6 font-serif text-sm text-warm-gray/60"
           >
-            {item} <span className="mx-2 text-blush-pink">•</span>
+            {item} <span className="mx-2 text-amber-gold/40">•</span>
           </span>
         ))}
       </div>
@@ -170,7 +170,7 @@ function FeaturedProducts() {
   return (
     <section className="py-16 sm:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
-        <SectionHeader label="OUR COLLECTION" title="Crafted to Adorn" />
+        <SectionHeader label="OUR COLLECTION" title="Crafted to Adorn" highlightWord="Adorn" />
         <div className="grid gap-4 sm:grid-cols-2 sm:gap-6 lg:grid-cols-4">
           {products.map((product) => (
             <ProductCard key={product.id} product={product} />
@@ -179,7 +179,7 @@ function FeaturedProducts() {
         <div className="mt-10 text-center sm:mt-12">
           <Link
             href="/shop"
-            className="inline-flex items-center gap-2 font-medium text-deep-rose transition-colors hover:text-rose-petal"
+            className="inline-flex items-center gap-2 font-medium text-amber-gold transition-colors hover:text-warm-gold"
           >
             View All Products →
           </Link>
@@ -192,7 +192,7 @@ function FeaturedProducts() {
 /* ─── Our Story ─── */
 function OurStory() {
   return (
-    <section className="bg-white/50 py-16 sm:py-24">
+    <section className="bg-warm-beige/40 py-16 sm:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-12">
           {/* Text */}
@@ -202,31 +202,27 @@ function OurStory() {
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
           >
-            <span className="font-sans text-xs font-semibold uppercase tracking-[4px] text-deep-rose">
+            <span className="font-sans text-xs font-semibold uppercase tracking-[4px] text-amber-gold">
               OUR STORY
             </span>
             <h2 className="mt-3 font-serif text-3xl text-charcoal md:text-4xl">
-              Handcrafted with Love
+              Handcrafted with <span className="italic text-amber-gold">Love</span>
             </h2>
             <div className="mt-4 flex items-center gap-2">
-              <span className="h-px w-8 bg-blush-pink" />
-              <span className="text-xs text-deep-rose">♥</span>
-              <span className="h-px w-8 bg-blush-pink" />
+              <span className="h-px w-8 bg-soft-gold" />
+              <span className="text-xs text-amber-gold">✦</span>
+              <span className="h-px w-8 bg-soft-gold" />
             </div>
             <p className="mt-6 leading-relaxed text-warm-gray">
-              UV Candles is the creative vision of Urvashi and Vani. Every
-              candle is hand-poured with 100% natural soy wax and shaped into
-              elegant designs that are as beautiful to look at as they are
+              UV Candles was born from a simple belief — that luxury should be
+              accessible, personal, and meaningful. We&apos;re Urvashi and Vani.
+              Every candle is hand-poured with 100% natural soy wax and shaped
+              into elegant designs that are as beautiful to look at as they are
               wonderful to experience.
-            </p>
-            <p className="mt-4 leading-relaxed text-warm-gray">
-              From delicate heart-topped jars to rose-textured figurines, each
-              piece is crafted to bring a little joy into your space — whether
-              as decor, a gift, or a fragrant companion for cozy evenings.
             </p>
             <Link
               href="/about"
-              className="mt-6 inline-flex items-center gap-2 font-medium text-deep-rose transition-colors hover:text-rose-petal"
+              className="mt-6 inline-flex items-center gap-2 font-medium text-amber-gold transition-colors hover:text-warm-gold"
             >
               Read Our Story →
             </Link>
@@ -240,9 +236,9 @@ function OurStory() {
             transition={{ duration: 0.6, delay: 0.2 }}
             className="relative"
           >
-            <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-blush-pink/40 via-soft-peach/40 to-lavender/40 p-8 md:p-14">
-              <span className="pointer-events-none absolute -top-10 right-5 text-[200px] text-deep-rose opacity-[0.08]">
-                ♥
+            <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-pale-gold/50 via-soft-peach/40 to-blush-pink/30 p-8 md:p-14">
+              <span className="pointer-events-none absolute -top-10 right-5 text-[200px] text-amber-gold opacity-[0.06]">
+                ✦
               </span>
               <div className="relative z-10 text-center">
                 <span className="mb-4 inline-block text-4xl">🕯️</span>
@@ -251,12 +247,41 @@ function OurStory() {
                   art — something that makes you smile the moment you see it,
                   and fills your space with warmth and fragrance.&rdquo;
                 </p>
-                <p className="mt-6 font-hand text-xl text-deep-rose">
+                <p className="mt-6 font-hand text-xl text-amber-gold">
                   — Urvashi & Vani
                 </p>
               </div>
             </div>
           </motion.div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ─── Scent Collection ─── */
+function ScentCollection() {
+  return (
+    <section className="py-16 sm:py-24">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6">
+        <SectionHeader label="OUR FRAGRANCES" title="Scents That Linger" highlightWord="Linger" />
+        <div className="grid grid-cols-2 gap-4 sm:gap-6 md:grid-cols-3 lg:grid-cols-5">
+          {scents.map((scent, i) => (
+            <motion.div
+              key={scent.name}
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-60px" }}
+              transition={{ duration: 0.5, delay: i * 0.08 }}
+              className="group rounded-2xl border border-pale-gold/60 bg-white p-5 text-center transition-all duration-300 hover:-translate-y-1 hover:shadow-lg hover:shadow-amber-gold/10 sm:p-6"
+            >
+              <span className="mb-3 inline-block text-4xl">{scent.icon}</span>
+              <h3 className="font-hand text-xl font-semibold text-amber-gold">
+                {scent.name}
+              </h3>
+              <p className="mt-1 text-xs text-warm-gray">{scent.mood}</p>
+            </motion.div>
+          ))}
         </div>
       </div>
     </section>
@@ -274,26 +299,27 @@ function WhyUVCandles() {
     {
       emoji: "✋",
       title: "Handcrafted",
-      desc: "Every piece is hand-poured with care. No two candles are exactly alike.",
+      desc: "Hand-poured with care by Urvashi & Vani.",
     },
     {
       emoji: "🌸",
-      title: "Beautifully Scented",
-      desc: "Premium fragrances that fill your space with lasting, elegant scents.",
+      title: "Premium Scented",
+      desc: "Luxury fragrances — from Velvet Rose to Oudh Royale.",
     },
     {
       emoji: "🎁",
-      title: "Perfect Gifts",
-      desc: "Elegant designs in premium packaging. Ready to gift, ready to adore.",
+      title: "Gift-Ready",
+      desc: "Elegant designs in premium tin packaging. Ready to gift.",
     },
   ];
 
   return (
-    <section className="py-16 sm:py-24">
+    <section className="bg-warm-beige/40 py-16 sm:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <SectionHeader
           label="WHY UV CANDLES"
           title="More Than Just a Candle"
+          highlightWord="Candle"
         />
         <div className="grid gap-4 sm:grid-cols-2 sm:gap-6 lg:grid-cols-4">
           {features.map((f, i) => (
@@ -303,9 +329,11 @@ function WhyUVCandles() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-60px" }}
               transition={{ duration: 0.5, delay: i * 0.1 }}
-              className="group rounded-2xl border border-blush-pink/20 bg-white p-6 text-center transition-all duration-300 hover:-translate-y-1 hover:shadow-lg hover:shadow-blush-pink/10 sm:p-8"
+              className="group rounded-2xl border border-pale-gold/60 bg-white p-6 text-center transition-all duration-300 hover:-translate-y-1 hover:shadow-lg hover:shadow-amber-gold/10 sm:p-8"
             >
-              <span className="mb-4 inline-block text-4xl">{f.emoji}</span>
+              <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-pale-gold/50">
+                <span className="text-2xl">{f.emoji}</span>
+              </div>
               <h3 className="font-serif text-lg text-charcoal">{f.title}</h3>
               <p className="mt-2 text-sm leading-relaxed text-warm-gray">
                 {f.desc}
@@ -342,7 +370,7 @@ function Testimonials() {
   ];
 
   return (
-    <section className="bg-white/50 py-16 sm:py-24">
+    <section className="bg-pale-gold/30 py-16 sm:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <SectionHeader label="LOVE NOTES" title="What Our Customers Say" />
         <div className="grid gap-4 sm:gap-6 md:grid-cols-3">
@@ -353,9 +381,9 @@ function Testimonials() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-60px" }}
               transition={{ duration: 0.5, delay: i * 0.1 }}
-              className="rounded-2xl border border-blush-pink/20 bg-white p-6 sm:p-8"
+              className="rounded-2xl border border-pale-gold/60 bg-white p-6 sm:p-8"
             >
-              <div className="mb-3 text-golden-honey">
+              <div className="mb-3 text-amber-gold">
                 {"★".repeat(r.stars)}
               </div>
               <p className="leading-relaxed text-warm-gray italic">
@@ -373,16 +401,16 @@ function Testimonials() {
 /* ─── Instagram CTA ─── */
 function InstagramCTA() {
   const gradients = [
-    "from-blush-pink to-rose-petal",
-    "from-soft-peach to-golden-honey",
-    "from-lavender to-blush-pink",
-    "from-mint to-butter",
-    "from-rose-petal to-soft-mauve",
-    "from-butter to-soft-peach",
+    "from-pale-gold to-soft-peach",
+    "from-soft-peach to-blush-pink",
+    "from-soft-gold to-pale-gold",
+    "from-blush-pink to-pale-gold",
+    "from-warm-beige to-soft-peach",
+    "from-pale-gold to-blush-pink",
   ];
 
   return (
-    <section className="bg-gradient-to-r from-blush-pink/30 to-soft-peach/30 py-16 sm:py-24">
+    <section className="bg-gradient-to-r from-pale-gold/40 to-soft-peach/40 py-16 sm:py-24">
       <div className="mx-auto max-w-7xl px-4 text-center sm:px-6">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
@@ -398,7 +426,7 @@ function InstagramCTA() {
               href="https://instagram.com/uvcandles.in"
               target="_blank"
               rel="noopener noreferrer"
-              className="font-medium text-deep-rose transition-colors hover:text-rose-petal"
+              className="font-medium text-amber-gold transition-colors hover:text-warm-gold"
             >
               @uvcandles.in
             </a>
@@ -415,7 +443,7 @@ function InstagramCTA() {
               className={`aspect-square rounded-xl bg-gradient-to-br ${g} flex items-center justify-center`}
             >
               <span className="text-3xl opacity-60">
-                {["🕯️", "💕", "🌸", "✨", "🧸", "🫧"][i]}
+                {["🕯️", "✨", "🌸", "🌹", "🧸", "🫧"][i]}
               </span>
             </motion.div>
           ))}
@@ -437,7 +465,7 @@ function Newsletter() {
           transition={{ duration: 0.6 }}
         >
           <h2 className="font-serif text-3xl text-charcoal md:text-4xl">
-            Stay in the Glow
+            Stay in the <span className="italic text-amber-gold">Glow</span>
           </h2>
           <p className="mt-3 text-warm-gray">
             Get updates on new launches, festive collections, and exclusive
@@ -447,9 +475,9 @@ function Newsletter() {
             <input
               type="email"
               placeholder="Your email address"
-              className="min-h-[44px] w-full rounded-full border border-blush-pink/40 bg-white px-6 py-3 text-charcoal outline-none transition-all placeholder:text-warm-gray/50 focus:border-deep-rose focus:ring-2 focus:ring-deep-rose/20 sm:w-72"
+              className="min-h-[44px] w-full rounded-full border border-pale-gold bg-white px-6 py-3 text-charcoal outline-none transition-all placeholder:text-warm-gray/50 focus:border-amber-gold focus:ring-2 focus:ring-amber-gold/20 sm:w-72"
             />
-            <button className="min-h-[44px] rounded-full bg-deep-rose px-8 py-3 font-medium text-white transition-all hover:bg-rose-petal hover:shadow-lg">
+            <button className="min-h-[44px] rounded-full bg-amber-gold px-8 py-3 font-medium text-white transition-all hover:bg-charcoal hover:shadow-lg">
               Subscribe
             </button>
           </div>
@@ -479,6 +507,7 @@ export default function HomePage() {
       <Marquee />
       <FeaturedProducts />
       <OurStory />
+      <ScentCollection />
       <WhyUVCandles />
       <Testimonials />
       <InstagramCTA />

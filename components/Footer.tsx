@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { HeartFlameLogo } from "./Logo";
+import { FooterLogo } from "./Logo";
 
 const quickLinks = [
   { href: "/shop", label: "Shop" },
@@ -25,13 +25,9 @@ export default function Footer() {
         <div className="grid gap-10 md:grid-cols-2 md:gap-12 lg:grid-cols-4">
           {/* Brand */}
           <div>
-            <div className="mb-4 brightness-0 invert">
-              <HeartFlameLogo size="small" />
-            </div>
+            <FooterLogo className="mb-4" />
             <p className="text-sm leading-relaxed text-white/60">
               Handcrafted Scented Soy Wax Candles.
-              <br />
-              Little Joys, Handcrafted.
             </p>
           </div>
 
@@ -45,7 +41,7 @@ export default function Footer() {
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="text-sm transition-colors hover:text-blush-pink"
+                    className="text-sm transition-colors hover:text-soft-gold"
                   >
                     {link.label}
                   </Link>
@@ -64,7 +60,7 @@ export default function Footer() {
                 <li key={link.label}>
                   <Link
                     href={link.href}
-                    className="text-sm transition-colors hover:text-blush-pink"
+                    className="text-sm transition-colors hover:text-soft-gold"
                   >
                     {link.label}
                   </Link>
@@ -84,7 +80,7 @@ export default function Footer() {
                   href="https://instagram.com/uvcandles.in"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="transition-colors hover:text-blush-pink"
+                  className="transition-colors hover:text-soft-gold"
                 >
                   Instagram
                 </a>
@@ -94,7 +90,7 @@ export default function Footer() {
                   href="https://wa.me/919999999999"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="transition-colors hover:text-blush-pink"
+                  className="transition-colors hover:text-soft-gold"
                 >
                   WhatsApp
                 </a>
@@ -102,7 +98,7 @@ export default function Footer() {
               <li>
                 <a
                   href="mailto:hello@uvcandles.in"
-                  className="transition-colors hover:text-blush-pink"
+                  className="transition-colors hover:text-soft-gold"
                 >
                   hello@uvcandles.in
                 </a>
@@ -113,7 +109,7 @@ export default function Footer() {
 
         {/* Bottom bar */}
         <div className="mt-10 border-t border-white/10 pt-6 text-center text-sm text-white/40 sm:mt-12 sm:pt-8">
-          <p>© 2026 UV Candles. Made with ♥ by Urvashi & Vani</p>
+          <p>© 2026 UV Candles. Crafted with 🕯️ by Urvashi & Vani</p>
         </div>
       </div>
     </footer>

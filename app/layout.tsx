@@ -34,11 +34,11 @@ export const viewport = {
 
 export const metadata: Metadata = {
   title: {
-    default: "UV Candles — Little Joys, Handcrafted",
+    default: "UV Candles — Luxury in Every Flame | Handcrafted Candles",
     template: "%s | UV Candles",
   },
   description:
-    "Handcrafted scented soy wax candles by Urvashi & Vani. Elegant designs, premium fragrances, eco-friendly. Perfect for gifting & home decor.",
+    "Discover UV Candles — handcrafted scented soy wax candles by Urvashi & Vani. Elegant decorative candles perfect for gifting & home decor. Shop Twin Heart Jar, Bloom Jar, Rose Teddy & more.",
   keywords: [
     "soy wax candles",
     "handcrafted candles",
@@ -47,20 +47,22 @@ export const metadata: Metadata = {
     "candle gifts",
     "UV Candles",
     "eco-friendly candles",
+    "luxury candles",
+    "premium candles India",
   ],
   openGraph: {
-    title: "UV Candles — Little Joys, Handcrafted",
+    title: "UV Candles — Luxury in Every Flame | Handcrafted Candles",
     description:
-      "Handcrafted scented soy wax candles. Elegant designs, premium fragrances, eco-friendly.",
+      "Discover UV Candles — handcrafted scented soy wax candles by Urvashi & Vani. Elegant decorative candles perfect for gifting & home decor.",
     siteName: "UV Candles",
     type: "website",
     locale: "en_IN",
   },
   twitter: {
     card: "summary_large_image",
-    title: "UV Candles — Little Joys, Handcrafted",
+    title: "UV Candles — Luxury in Every Flame",
     description:
-      "Handcrafted scented soy wax candles. Elegant designs, premium fragrances, eco-friendly.",
+      "Handcrafted scented soy wax candles by Urvashi & Vani. Luxury in Every Flame.",
   },
 };
 

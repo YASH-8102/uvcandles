@@ -5,7 +5,7 @@ import { motion } from "framer-motion";
 export default function WhatsAppButton() {
   return (
     <motion.a
-      href="https://wa.me/919999999999?text=Hi!%20I%27m%20interested%20in%20UV%20Candles"
+      href="https://wa.me/919999999999?text=Hi!%20I%27m%20interested%20in%20UV%20Candles%20%F0%9F%95%AF%EF%B8%8F"
       target="_blank"
       rel="noopener noreferrer"
       className="fixed z-50 flex h-14 w-14 min-h-[48px] min-w-[48px] items-center justify-center rounded-full bg-[#25D366] text-white shadow-lg shadow-[#25D366]/30 transition-transform hover:scale-110"

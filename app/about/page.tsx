@@ -21,8 +21,8 @@ const values = [
   },
   {
     emoji: "🌸",
-    title: "Premium Scents",
-    desc: "Carefully curated fragrances that transform your space into a cozy, elegant retreat.",
+    title: "Premium Scented",
+    desc: "Carefully curated luxury fragrances that transform your space into an elegant retreat.",
   },
 ];
 
@@ -53,29 +53,31 @@ export default function AboutPage() {
   return (
     <main className="min-h-screen pt-24 pb-24 sm:pt-28">
       {/* Hero */}
-      <section className="px-4 text-center sm:px-6">
+      <section className="relative overflow-hidden px-4 py-8 text-center sm:px-6 sm:py-12">
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-pale-gold/30 to-transparent" />
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
+          className="relative"
         >
           <h1 className="font-serif text-3xl text-charcoal sm:text-4xl md:text-5xl lg:text-6xl">
-            Our Story
+            Our <span className="italic text-amber-gold">Story</span>
           </h1>
           <p className="mx-auto mt-4 max-w-xl text-warm-gray">
-            The story of two friends, a shared passion, and a dream to create
-            little joys.
+            The story of two friends, a shared passion, and a dream to bring
+            luxury into every flame.
           </p>
           <div className="mx-auto mt-4 flex items-center justify-center gap-2">
-            <span className="h-px w-8 bg-blush-pink" />
-            <span className="text-xs text-deep-rose">♥</span>
-            <span className="h-px w-8 bg-blush-pink" />
+            <span className="h-px w-8 bg-soft-gold" />
+            <span className="text-xs text-amber-gold">✦</span>
+            <span className="h-px w-8 bg-soft-gold" />
           </div>
         </motion.div>
       </section>
 
       {/* Full story */}
-      <section className="mx-auto mt-12 max-w-3xl px-4 sm:mt-16 sm:px-6">
+      <section className="mx-auto mt-8 max-w-3xl px-4 sm:mt-12 sm:px-6">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -86,12 +88,12 @@ export default function AboutPage() {
           <div className="mb-8 text-5xl">🕯️</div>
           <p className="text-lg">
             <span className="font-serif text-charcoal">UV Candles</span> was
-            born from a simple idea — that everyday objects can bring
-            extraordinary joy. Founded by{" "}
+            born from a simple belief — that luxury should be accessible,
+            personal, and meaningful. Founded by{" "}
             <span className="font-medium text-charcoal">Urvashi</span> and{" "}
             <span className="font-medium text-charcoal">Vani</span>, two
-            friends who bonded over their love for beautiful things and cozy
-            spaces.
+            friends who bonded over their love for beautiful things and
+            elegant spaces.
           </p>
           <p>
             What started as a weekend hobby — experimenting with soy wax,
@@ -106,9 +108,8 @@ export default function AboutPage() {
             packaged — because we believe that a candle isn&apos;t just
             something you light, it&apos;s something you experience.
           </p>
-          <p className="font-hand text-2xl text-deep-rose">
-            &ldquo;Every candle is a little joy, handcrafted just for
-            you.&rdquo;
+          <p className="font-hand text-2xl text-amber-gold">
+            &ldquo;Luxury in Every Flame&rdquo;
           </p>
         </motion.div>
       </section>
@@ -125,9 +126,11 @@ export default function AboutPage() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: i * 0.1 }}
-                className="rounded-2xl border border-blush-pink/20 bg-white p-6 text-center transition-all hover:-translate-y-1 hover:shadow-lg hover:shadow-blush-pink/10 sm:p-8"
+                className="rounded-2xl border border-pale-gold/60 bg-white p-6 text-center transition-all hover:-translate-y-1 hover:shadow-lg hover:shadow-amber-gold/10 sm:p-8"
               >
-                <span className="mb-4 inline-block text-4xl">{v.emoji}</span>
+                <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-pale-gold/50">
+                  <span className="text-2xl">{v.emoji}</span>
+                </div>
                 <h3 className="font-serif text-lg text-charcoal">{v.title}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-warm-gray">
                   {v.desc}
@@ -139,9 +142,9 @@ export default function AboutPage() {
       </section>
 
       {/* Process */}
-      <section className="mt-16 bg-white/50 py-16 sm:mt-24 sm:py-24">
+      <section className="mt-16 bg-warm-beige/40 py-16 sm:mt-24 sm:py-24">
         <div className="mx-auto max-w-5xl px-4 sm:px-6">
-          <SectionHeader label="OUR PROCESS" title="How the Magic Happens" />
+          <SectionHeader label="OUR PROCESS" title="How the Magic Happens" highlightWord="Magic" />
           <div className="grid gap-6 md:grid-cols-2 md:gap-8">
             {steps.map((s, i) => (
               <motion.div
@@ -150,9 +153,9 @@ export default function AboutPage() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: i * 0.1 }}
-                className="flex gap-4 rounded-2xl border border-blush-pink/20 bg-white p-5 sm:gap-5 sm:p-6"
+                className="flex gap-4 rounded-2xl border border-pale-gold/60 bg-white p-5 sm:gap-5 sm:p-6"
               >
-                <span className="font-serif text-3xl text-blush-pink">
+                <span className="font-serif text-3xl text-amber-gold">
                   {s.num}
                 </span>
                 <div>
@@ -180,15 +183,15 @@ export default function AboutPage() {
         >
           <span className="text-5xl">✨</span>
           <h2 className="mt-4 font-serif text-3xl text-charcoal md:text-4xl">
-            Every Candle is a Little Joy
+            Luxury in Every <span className="italic text-amber-gold">Flame</span>
           </h2>
           <p className="mt-4 leading-relaxed text-warm-gray">
             Thank you for choosing UV Candles. When you bring one of our
             candles into your home, you&apos;re bringing in a piece of our
             passion — and that means the world to us.
           </p>
-          <p className="mt-4 font-hand text-xl text-deep-rose">
-            With love, Urvashi & Vani ♥
+          <p className="mt-4 font-hand text-xl text-amber-gold">
+            With love, Urvashi & Vani ✦
           </p>
         </motion.div>
       </section>

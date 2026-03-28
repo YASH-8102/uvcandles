@@ -3,7 +3,7 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
-import { HeartFlameLogo } from "./Logo";
+import { NavLogo } from "./Logo";
 
 const navLinks = [
   { href: "/shop", label: "Shop" },
@@ -47,7 +47,7 @@ export default function Navbar() {
         >
           {/* Logo */}
           <Link href="/" className="relative z-10">
-            <HeartFlameLogo size="small" />
+            <NavLogo />
           </Link>
 
           {/* Desktop links */}
@@ -56,20 +56,20 @@ export default function Navbar() {
               <Link
                 key={link.href}
                 href={link.href}
-                className="text-sm font-medium text-charcoal transition-colors hover:text-deep-rose"
+                className="relative text-sm font-medium text-charcoal transition-colors hover:text-amber-gold after:absolute after:-bottom-1 after:left-0 after:h-px after:w-0 after:bg-amber-gold after:transition-all hover:after:w-full"
               >
                 {link.label}
               </Link>
             ))}
             <Link
               href="/shop"
-              className="rounded-full bg-deep-rose px-6 py-2 text-sm font-medium text-white transition-all hover:bg-rose-petal hover:shadow-md"
+              className="rounded-full bg-amber-gold px-6 py-2 text-sm font-medium text-white transition-all hover:bg-charcoal hover:shadow-md"
             >
               Shop Now
             </Link>
           </div>
 
-          {/* Mobile hamburger - min 44px touch target */}
+          {/* Mobile hamburger */}
           <button
             onClick={() => setMobileOpen(!mobileOpen)}
             className="relative z-10 flex min-h-[44px] min-w-[44px] flex-col items-center justify-center gap-1.5 md:hidden"
@@ -114,7 +114,7 @@ export default function Navbar() {
                   <Link
                     href={link.href}
                     onClick={() => setMobileOpen(false)}
-                    className="font-serif text-3xl text-charcoal transition-colors hover:text-deep-rose"
+                    className="font-serif text-3xl text-charcoal transition-colors hover:text-amber-gold"
                   >
                     {link.label}
                   </Link>
@@ -128,7 +128,7 @@ export default function Navbar() {
                 <Link
                   href="/shop"
                   onClick={() => setMobileOpen(false)}
-                  className="rounded-full bg-deep-rose px-8 py-3 text-lg font-medium text-white"
+                  className="rounded-full bg-amber-gold px-8 py-3 text-lg font-medium text-white"
                 >
                   Shop Now
                 </Link>

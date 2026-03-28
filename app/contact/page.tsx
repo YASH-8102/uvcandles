@@ -21,9 +21,9 @@ export default function ContactPage() {
             fastest response.
           </p>
           <div className="mx-auto mt-4 flex items-center justify-center gap-2">
-            <span className="h-px w-8 bg-blush-pink" />
-            <span className="text-xs text-deep-rose">♥</span>
-            <span className="h-px w-8 bg-blush-pink" />
+            <span className="h-px w-8 bg-soft-gold" />
+            <span className="text-xs text-amber-gold">✦</span>
+            <span className="h-px w-8 bg-soft-gold" />
           </div>
         </motion.div>
 
@@ -43,7 +43,7 @@ export default function ContactPage() {
             candles.
           </p>
           <a
-            href="https://wa.me/919999999999?text=Hi!%20I%27m%20interested%20in%20UV%20Candles"
+            href="https://wa.me/919999999999?text=Hi!%20I%27m%20interested%20in%20UV%20Candles%20%F0%9F%95%AF%EF%B8%8F"
             target="_blank"
             rel="noopener noreferrer"
             className="mt-6 inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full bg-[#25D366] px-8 py-3 font-medium text-white transition-all hover:bg-[#1da851] hover:shadow-lg"
@@ -76,21 +76,21 @@ export default function ContactPage() {
               <input
                 type="text"
                 placeholder="Your Name"
-                className="min-h-[44px] w-full rounded-xl border border-blush-pink/40 bg-white px-5 py-3 text-charcoal outline-none transition-all placeholder:text-warm-gray/50 focus:border-deep-rose focus:ring-2 focus:ring-deep-rose/20"
+                className="min-h-[44px] w-full rounded-xl border border-pale-gold bg-white px-5 py-3 text-charcoal outline-none transition-all placeholder:text-warm-gray/50 focus:border-amber-gold focus:ring-2 focus:ring-amber-gold/20"
               />
               <input
                 type="email"
                 placeholder="Your Email"
-                className="min-h-[44px] w-full rounded-xl border border-blush-pink/40 bg-white px-5 py-3 text-charcoal outline-none transition-all placeholder:text-warm-gray/50 focus:border-deep-rose focus:ring-2 focus:ring-deep-rose/20"
+                className="min-h-[44px] w-full rounded-xl border border-pale-gold bg-white px-5 py-3 text-charcoal outline-none transition-all placeholder:text-warm-gray/50 focus:border-amber-gold focus:ring-2 focus:ring-amber-gold/20"
               />
               <textarea
                 rows={5}
                 placeholder="Your Message"
-                className="min-h-[120px] w-full resize-none rounded-xl border border-blush-pink/40 bg-white px-5 py-3 text-charcoal outline-none transition-all placeholder:text-warm-gray/50 focus:border-deep-rose focus:ring-2 focus:ring-deep-rose/20"
+                className="min-h-[120px] w-full resize-none rounded-xl border border-pale-gold bg-white px-5 py-3 text-charcoal outline-none transition-all placeholder:text-warm-gray/50 focus:border-amber-gold focus:ring-2 focus:ring-amber-gold/20"
               />
               <button
                 type="submit"
-                className="min-h-[44px] w-full rounded-full bg-deep-rose px-8 py-3 font-medium text-white transition-all hover:bg-rose-petal hover:shadow-lg sm:w-auto"
+                className="min-h-[44px] w-full rounded-full bg-amber-gold px-8 py-3 font-medium text-white transition-all hover:bg-charcoal hover:shadow-lg sm:w-auto"
               >
                 Send Message
               </button>
@@ -111,21 +111,21 @@ export default function ContactPage() {
               </h3>
             </div>
             <div className="flex gap-4">
-              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-blush-pink/20 text-xl">
+              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-pale-gold/50 text-xl">
                 📧
               </span>
               <div>
                 <h4 className="font-medium text-charcoal">Email</h4>
                 <a
                   href="mailto:hello@uvcandles.in"
-                  className="text-sm text-warm-gray transition-colors hover:text-deep-rose"
+                  className="text-sm text-warm-gray transition-colors hover:text-amber-gold"
                 >
                   hello@uvcandles.in
                 </a>
               </div>
             </div>
             <div className="flex gap-4">
-              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-blush-pink/20 text-xl">
+              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-pale-gold/50 text-xl">
                 📸
               </span>
               <div>
@@ -134,14 +134,14 @@ export default function ContactPage() {
                   href="https://instagram.com/uvcandles.in"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-sm text-warm-gray transition-colors hover:text-deep-rose"
+                  className="text-sm text-warm-gray transition-colors hover:text-amber-gold"
                 >
                   @uvcandles.in
                 </a>
               </div>
             </div>
             <div className="flex gap-4">
-              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-blush-pink/20 text-xl">
+              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-pale-gold/50 text-xl">
                 🕐
               </span>
               <div>
@@ -155,7 +155,7 @@ export default function ContactPage() {
               </div>
             </div>
             <div className="flex gap-4">
-              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-blush-pink/20 text-xl">
+              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-pale-gold/50 text-xl">
                 📍
               </span>
               <div>

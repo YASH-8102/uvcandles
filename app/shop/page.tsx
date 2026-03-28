@@ -34,9 +34,9 @@ export default function ShopPage() {
             Handcrafted scented soy wax candles, made with love.
           </p>
           <div className="mx-auto mt-4 flex items-center justify-center gap-2">
-            <span className="h-px w-8 bg-blush-pink" />
-            <span className="text-xs text-deep-rose">♥</span>
-            <span className="h-px w-8 bg-blush-pink" />
+            <span className="h-px w-8 bg-soft-gold" />
+            <span className="text-xs text-amber-gold">✦</span>
+            <span className="h-px w-8 bg-soft-gold" />
           </div>
         </motion.div>
 
@@ -48,8 +48,8 @@ export default function ShopPage() {
               onClick={() => setActive(f.value)}
               className={`min-h-[44px] rounded-full px-5 py-2.5 text-sm font-medium transition-all sm:px-6 ${
                 active === f.value
-                  ? "bg-deep-rose text-white shadow-md shadow-deep-rose/25"
-                  : "border border-blush-pink/40 bg-white text-charcoal hover:border-deep-rose hover:text-deep-rose"
+                  ? "bg-amber-gold text-white shadow-md shadow-amber-gold/25"
+                  : "border border-pale-gold bg-white text-charcoal hover:border-amber-gold hover:text-amber-gold"
               }`}
             >
               {f.label}

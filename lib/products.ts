@@ -2,77 +2,91 @@ export interface Product {
   id: number;
   name: string;
   slug: string;
-  subtitle: string;
   description: string;
   price: number;
+  mrp: number;
   category: "jar" | "figurine";
-  scent: string;
   weight: string;
-  burnTime: string;
+  availableScents: string[];
   emoji: string;
   gradient: string;
+  images: string[];
 }
+
+export interface Scent {
+  name: string;
+  icon: string;
+  mood: string;
+}
+
+export const scents: Scent[] = [
+  { name: "Velvet Rose", icon: "🌹", mood: "Floral • Romantic" },
+  { name: "Vanilla Cream Dream", icon: "🍦", mood: "Sweet • Warm" },
+  { name: "Oudh Royale", icon: "🪵", mood: "Woody • Premium" },
+  { name: "Coffee Comfort", icon: "☕", mood: "Rich • Cozy" },
+  { name: "Silent Night Blossom", icon: "🌙", mood: "Calming • Elegant" },
+];
 
 export const products: Product[] = [
   {
     id: 1,
     name: "Twin Heart Jar",
     slug: "twin-heart-jar",
-    subtitle: "Scented Soy Jar Candle",
     description:
-      "Scented soy wax jar candle topped with pink & white hearts. Perfect for gifting & home decor.",
+      "Scented soy wax jar candle topped with pink & white hearts. Perfect for gifting & elegant home decor.",
     price: 599,
+    mrp: 499,
     category: "jar",
-    scent: "French Vanilla",
-    weight: "220g",
-    burnTime: "30+ hours",
+    weight: "150g",
+    availableScents: ["Velvet Rose", "Vanilla Cream Dream", "Silent Night Blossom"],
     emoji: "💕",
-    gradient: "from-soft-peach to-blush-pink",
+    gradient: "from-pale-gold to-soft-peach",
+    images: ["/products/twin-heart-jar.jpg", "/products/twin-heart-jar-2.jpg"],
   },
   {
     id: 2,
     name: "Bloom Jar",
     slug: "bloom-jar",
-    subtitle: "Scented Soy Jar Candle",
     description:
-      "Soy wax jar with a delicate flower design on top. Elegantly scented. A beautiful decorative piece.",
+      "Soy wax jar with a delicate flower design on top. Elegantly scented. A beautiful decorative statement.",
     price: 599,
+    mrp: 499,
     category: "jar",
-    scent: "Rose Garden",
-    weight: "220g",
-    burnTime: "30+ hours",
+    weight: "150g",
+    availableScents: ["Velvet Rose", "Vanilla Cream Dream", "Silent Night Blossom"],
     emoji: "🌸",
-    gradient: "from-blush-pink to-rose-petal",
+    gradient: "from-soft-peach to-blush-pink",
+    images: ["/products/bloom-jar.jpg"],
   },
   {
     id: 3,
     name: "Rose Teddy",
     slug: "rose-teddy",
-    subtitle: "Decorative Soy Candle",
     description:
-      "Rose-textured teddy bear holding a heart. Available in blush pink & ivory white. Handcrafted soy wax.",
+      "Rose-texture teddy bear holding a heart. Handcrafted soy wax. Available in blush pink & ivory white.",
     price: 549,
+    mrp: 499,
     category: "figurine",
-    scent: "Lavender",
-    weight: "180g",
-    burnTime: "Decorative",
+    weight: "150g",
+    availableScents: ["Velvet Rose", "Coffee Comfort", "Oudh Royale"],
     emoji: "🧸",
-    gradient: "from-lavender to-blush-pink",
+    gradient: "from-pale-gold to-blush-pink",
+    images: ["/products/rose-teddy.jpg", "/products/rose-teddy-white.jpg"],
   },
   {
     id: 4,
     name: "Bubble Bliss",
     slug: "bubble-bliss",
-    subtitle: "Decorative Soy Candle",
     description:
-      "Smooth bubble ball candle. Modern, minimal, statement decor piece. Pure soy wax.",
+      "Smooth bubble ball candle. Modern, minimal, elegant decor piece. Pure soy wax.",
     price: 499,
+    mrp: 499,
     category: "figurine",
-    scent: "Ocean Breeze",
-    weight: "160g",
-    burnTime: "Decorative",
+    weight: "150g",
+    availableScents: ["Oudh Royale", "Coffee Comfort", "Vanilla Cream Dream"],
     emoji: "🫧",
-    gradient: "from-golden-honey to-soft-peach",
+    gradient: "from-soft-gold to-soft-peach",
+    images: ["/products/bubble-bliss.jpg"],
   },
 ];
 

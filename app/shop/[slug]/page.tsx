@@ -4,14 +4,16 @@ import { useParams } from "next/navigation";
 import { useState } from "react";
 import { motion } from "framer-motion";
 import Link from "next/link";
-import { getProductBySlug, products, formatPrice } from "@/lib/products";
+import { getProductBySlug, products, formatPrice, scents } from "@/lib/products";
 import ProductCard from "@/components/ProductCard";
+import { DetailGallery } from "@/components/ImageGallery";
 
 export default function ProductDetailPage() {
   const params = useParams();
   const slug = params.slug as string;
   const product = getProductBySlug(slug);
   const [qty, setQty] = useState(1);
+  const [selectedScent, setSelectedScent] = useState<string | null>(null);
 
   if (!product) {
     return (
@@ -23,7 +25,7 @@ export default function ProductDetailPage() {
           </h1>
           <Link
             href="/shop"
-            className="mt-4 inline-block rounded-full bg-deep-rose px-6 py-2 text-sm font-medium text-white"
+            className="mt-4 inline-block rounded-full bg-amber-gold px-6 py-2 text-sm font-medium text-white"
           >
             Back to Shop
           </Link>
@@ -34,8 +36,9 @@ export default function ProductDetailPage() {
 
   const related = products.filter((p) => p.id !== product.id).slice(0, 3);
 
+  const scentName = selectedScent || product.availableScents[0];
   const whatsappMsg = encodeURIComponent(
-    `Hi! I'd like to order the ${product.name} (${formatPrice(product.price)}) x${qty}.`
+    `Hi! I'd like to order the ${product.name} (${formatPrice(product.price)}) — Scent: ${scentName} x${qty}.`
   );
 
   return (
@@ -43,13 +46,13 @@ export default function ProductDetailPage() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
         {/* Breadcrumb */}
         <div className="mb-6 text-sm text-warm-gray sm:mb-8">
-          <Link href="/" className="transition-colors hover:text-deep-rose">
+          <Link href="/" className="transition-colors hover:text-amber-gold">
             Home
           </Link>
           <span className="mx-2">/</span>
           <Link
             href="/shop"
-            className="transition-colors hover:text-deep-rose"
+            className="transition-colors hover:text-amber-gold"
           >
             Shop
           </Link>
@@ -59,14 +62,18 @@ export default function ProductDetailPage() {
 
         {/* Product detail */}
         <div className="grid gap-8 lg:grid-cols-2 lg:gap-12">
-          {/* Image area */}
+          {/* Image gallery */}
           <motion.div
             initial={{ opacity: 0, x: -20 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.5 }}
-            className={`flex aspect-square items-center justify-center rounded-3xl bg-gradient-to-br ${product.gradient}`}
           >
-            <span className="text-[120px]">{product.emoji}</span>
+            <DetailGallery
+              images={product.images}
+              emoji={product.emoji}
+              gradient={product.gradient}
+              alt={product.name}
+            />
           </motion.div>
 
           {/* Info */}
@@ -78,25 +85,45 @@ export default function ProductDetailPage() {
             <h1 className="font-serif text-2xl text-charcoal sm:text-3xl md:text-4xl">
               {product.name}
             </h1>
-            <p className="mt-2 font-hand text-xl text-deep-rose">
-              {product.subtitle}
-            </p>
-            <p className="mt-2 text-3xl font-semibold text-deep-rose">
+            <p className="mt-2 text-3xl font-semibold text-amber-gold">
               {formatPrice(product.price)}
             </p>
+            {product.mrp !== product.price && (
+              <p className="mt-1 text-sm text-warm-gray">
+                MRP: <span className="line-through">{formatPrice(product.mrp)}</span>
+              </p>
+            )}
 
-            <p className="mt-6 leading-relaxed text-warm-gray">
+            <p className="mt-6 font-light leading-relaxed text-warm-gray">
               {product.description}
             </p>
 
-            {/* Details */}
-            <div className="mt-6 space-y-3 border-t border-blush-pink/20 pt-6">
-              <div className="flex justify-between text-sm">
-                <span className="text-warm-gray">Scent</span>
-                <span className="font-medium text-charcoal">
-                  {product.scent}
-                </span>
+            {/* Scent selector */}
+            <div className="mt-6 border-t border-pale-gold pt-6">
+              <span className="text-sm font-medium text-charcoal">Select Scent</span>
+              <div className="mt-3 flex flex-wrap gap-2">
+                {product.availableScents.map((scentName) => {
+                  const scentData = scents.find((s) => s.name === scentName);
+                  const isSelected = selectedScent === scentName || (!selectedScent && scentName === product.availableScents[0]);
+                  return (
+                    <button
+                      key={scentName}
+                      onClick={() => setSelectedScent(scentName)}
+                      className={`min-h-[36px] rounded-full px-4 py-2 text-sm transition-all ${
+                        isSelected
+                          ? "bg-amber-gold text-white shadow-sm"
+                          : "border border-pale-gold bg-white text-charcoal hover:border-amber-gold"
+                      }`}
+                    >
+                      {scentData?.icon} {scentName}
+                    </button>
+                  );
+                })}
               </div>
+            </div>
+
+            {/* Details */}
+            <div className="mt-6 space-y-3 border-t border-pale-gold pt-6">
               <div className="flex justify-between text-sm">
                 <span className="text-warm-gray">Weight</span>
                 <span className="font-medium text-charcoal">
@@ -104,9 +131,9 @@ export default function ProductDetailPage() {
                 </span>
               </div>
               <div className="flex justify-between text-sm">
-                <span className="text-warm-gray">Burn Time</span>
-                <span className="font-medium text-charcoal">
-                  {product.burnTime}
+                <span className="text-warm-gray">Category</span>
+                <span className="font-medium text-charcoal capitalize">
+                  {product.category} candle
                 </span>
               </div>
             </div>
@@ -114,10 +141,10 @@ export default function ProductDetailPage() {
             {/* Quantity */}
             <div className="mt-6 flex items-center gap-4">
               <span className="text-sm text-warm-gray">Quantity:</span>
-              <div className="flex items-center rounded-full border border-blush-pink/40">
+              <div className="flex items-center rounded-full border border-pale-gold">
                 <button
                   onClick={() => setQty(Math.max(1, qty - 1))}
-                  className="min-h-[44px] min-w-[44px] px-4 py-2 text-charcoal transition-colors hover:text-deep-rose"
+                  className="min-h-[44px] min-w-[44px] px-4 py-2 text-charcoal transition-colors hover:text-amber-gold"
                 >
                   −
                 </button>
@@ -126,7 +153,7 @@ export default function ProductDetailPage() {
                 </span>
                 <button
                   onClick={() => setQty(qty + 1)}
-                  className="min-h-[44px] min-w-[44px] px-4 py-2 text-charcoal transition-colors hover:text-deep-rose"
+                  className="min-h-[44px] min-w-[44px] px-4 py-2 text-charcoal transition-colors hover:text-amber-gold"
                 >
                   +
                 </button>
@@ -135,7 +162,7 @@ export default function ProductDetailPage() {
 
             {/* Buttons */}
             <div className="mt-6 flex flex-col gap-3 sm:mt-8 sm:flex-row">
-              <button className="flex-1 min-h-[44px] rounded-full bg-deep-rose px-8 py-3 font-medium text-white transition-all hover:bg-rose-petal hover:shadow-lg hover:shadow-deep-rose/25">
+              <button className="flex-1 min-h-[44px] rounded-full bg-amber-gold px-8 py-3 font-medium text-white transition-all hover:bg-charcoal hover:shadow-lg">
                 Add to Cart
               </button>
               <a
@@ -157,15 +184,16 @@ export default function ProductDetailPage() {
             </div>
 
             {/* Trust badges */}
-            <div className="mt-8 flex flex-wrap gap-4 border-t border-blush-pink/20 pt-6">
+            <div className="mt-8 flex flex-wrap gap-3 border-t border-pale-gold pt-6">
               {[
                 { emoji: "🌿", text: "100% Soy Wax" },
                 { emoji: "✋", text: "Handcrafted" },
                 { emoji: "🌍", text: "Eco-Friendly" },
+                { emoji: "🌸", text: "Premium Scented" },
               ].map((badge, i) => (
                 <span
                   key={i}
-                  className="flex items-center gap-1.5 rounded-full bg-blush-pink/10 px-3 py-1 text-xs text-charcoal"
+                  className="flex items-center gap-1.5 rounded-full bg-pale-gold/40 px-3 py-1.5 text-xs text-charcoal"
                 >
                   {badge.emoji} {badge.text}
                 </span>
